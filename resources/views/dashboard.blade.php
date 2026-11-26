@@ -10,7 +10,6 @@
                     <p>Your monthly money overview</p>
                 </div>
             </div>
-            <div class="privacy-pill"><span class="privacy-dot"></span> Stored locally</div>
         </header>
 
         <livewire:budget-tracker />
