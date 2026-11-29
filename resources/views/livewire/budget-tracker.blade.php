@@ -126,6 +126,11 @@
                             <input id="creditFrom" type="text" maxlength="255" placeholder="e.g. Salary, client, or lender" wire:model="creditFrom" required>
                             @error('creditFrom') <p class="field-error">{{ $message }}</p> @enderror
                         </div>
+                        <div class="field full">
+                            <label for="note">Note</label>
+                            <input id="note" type="text" maxlength="255" wire:model="note" required>
+                            @error('note') <p class="field-error">{{ $message }}</p> @enderror
+                        </div> 
                     </div>
                     <div class="form-actions">
                         <button class="button button-primary" type="submit">{{ $editingCreditId ? 'Update credit' : 'Add credit' }}</button>

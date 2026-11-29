@@ -24,6 +24,7 @@ class BudgetTracker extends Component
     public string $creditFrom = '';
 
     public string $creditDueDate = '';
+    public ?string $note = null;
 
     public ?int $editingCreditId = null;
 
@@ -115,6 +116,7 @@ class BudgetTracker extends Component
             'creditAmount' => ['required', 'numeric', 'decimal:0,2', 'min:0.01', 'max:9999999999.99'],
             'creditFrom' => ['required', 'string', 'max:255'],
             'creditDueDate' => ['required', 'date'],
+            'note' => []
         ]);
 
         if ($this->editingCreditId !== null) {
@@ -122,12 +124,14 @@ class BudgetTracker extends Component
                 'amount' => $validated['creditAmount'],
                 'credit_from' => $validated['creditFrom'],
                 'due_date' => $validated['creditDueDate'],
+                'note' => $validated['note'] ?? null,
             ]);
         } else {
             Credit::create([
                 'amount' => $validated['creditAmount'],
                 'credit_from' => $validated['creditFrom'],
                 'due_date' => $validated['creditDueDate'],
+                'note' => $validated['note'] ?? null,
             ]);
         }
 
@@ -136,6 +140,7 @@ class BudgetTracker extends Component
         $this->creditAmount = '';
         $this->creditFrom = '';
         $this->creditDueDate = now()->toDateString();
+        $this->note = null;
         $this->resetValidation();
         session()->flash('status', 'Credit saved.');
     }
@@ -148,6 +153,7 @@ class BudgetTracker extends Component
         $this->creditAmount = $credit->amount;
         $this->creditFrom = $credit->credit_from;
         $this->creditDueDate = $credit->due_date->toDateString();
+        $this->note = $credit->note;
         $this->resetValidation();
     }
 
