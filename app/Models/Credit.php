@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Credit extends Model
 {
-    protected $fillable = ['amount', 'credit_from', 'due_date'];
+    protected $fillable = ['amount', 'credit_from', 'due_date', 'note'];
 
     protected function casts(): array
     {
