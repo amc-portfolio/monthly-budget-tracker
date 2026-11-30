@@ -24,6 +24,7 @@ class BudgetTracker extends Component
     public string $creditFrom = '';
 
     public string $creditDueDate = '';
+
     public ?string $note = null;
 
     public ?int $editingCreditId = null;
@@ -116,7 +117,7 @@ class BudgetTracker extends Component
             'creditAmount' => ['required', 'numeric', 'decimal:0,2', 'min:0.01', 'max:9999999999.99'],
             'creditFrom' => ['required', 'string', 'max:255'],
             'creditDueDate' => ['required', 'date'],
-            'note' => []
+            'note' => [],
         ]);
 
         if ($this->editingCreditId !== null) {
