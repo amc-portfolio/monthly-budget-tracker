@@ -106,7 +106,7 @@ class BudgetTrackerTest extends TestCase
 
     public function test_dashboard_route_displays_the_livewire_tracker(): void
     {
-        $this->get('/')
+        $this->get('/dashboard')
             ->assertOk()
             ->assertSeeLivewire(BudgetTracker::class);
     }
