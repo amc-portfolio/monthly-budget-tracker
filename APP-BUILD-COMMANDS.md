@@ -178,3 +178,12 @@ php artisan about
 ```
 
 Avoid `php artisan migrate:fresh` unless you intend to drop every table and erase saved budget/credit records. The SQLite data file is `database/database.sqlite`; back it up to keep your records.
+
+
+## Test
+
+`php vendor/bin/phpunit`	Run all tests
+`php vendor/bin/phpunit` --testsuite=Unit	Run unit tests only
+`php vendor/bin/phpunit` --testsuite=Feature	Run feature tests only
+`php artisan test`	Run tests through Laravel's test runner
+`php artisan test` --filter=BudgetTest	Run a specific test class or matching test
